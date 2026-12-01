@@ -33,18 +33,18 @@
   // tipo curto (direita do nome) e enquadramento: print de tela entra inteiro como janela sobre a cor
   // da borda dele; foto/arte (Traçado, Becca) preenche o quadro
   var FICHA = {
-    'Velox CRM': ['CRM para concessionárias', '#23262d'],
-    'Traçado': ['Telemetria de sim racing', 'cheia', '50% 60%'],
-    'Becca': ['IA de voz no desktop', 'cheia', '50% 35%'],
-    'Beauty Exp': ['Sistema para clínicas', '#e7e6e2'],
-    'Sigma CRM': ['CRM de leads', '#e9eaea'],
-    'easynow': ['App de desktop', '#161616'],
-    'Mini Chat IA': ['Chat com IA local', '#0d151c'],
-    'API de Notificações': ['API orientada a eventos', '#161616'],
-    'Freplan': ['Site e catálogo', '#1e1a17'],
-    'Tecnoglass': ['Site institucional', '#1f2a57'],
-    'Dialogi': ['Site de plataforma', '#10273b'],
-    'SigmaCX': ['Site institucional', '#c4cfd0']
+    'Velox CRM': ['CRM para concessionárias', '', '0% 30%'],
+    'Traçado': ['Telemetria de sim racing', '', '50% 60%'],
+    'Becca': ['IA de voz no desktop', '', '50% 32%'],
+    'Beauty Exp': ['Sistema para clínicas', '', '30% 30%'],
+    'Sigma CRM': ['CRM de leads', '', '0% 0%'],
+    'easynow': ['App de desktop', '', '0% 0%'],
+    'Mini Chat IA': ['Chat com IA local', '', '0% 0%'],
+    'API de Notificações': ['API orientada a eventos', '', '50% 40%'],
+    'Freplan': ['Site e catálogo', '', '0% 30%'],
+    'Tecnoglass': ['Site institucional', '', '30% 50%'],
+    'Dialogi': ['Site de plataforma', '', '0% 40%'],
+    'SigmaCX': ['Site institucional', '', '0% 40%']
   };
 
   // ---------- tela ----------
@@ -54,22 +54,24 @@
   tela.setAttribute('role', 'dialog');
   tela.setAttribute('aria-modal', 'true');
   tela.setAttribute('aria-label', 'Projetos');
-  var cartoes = itens.map(function (p, i) {
-    var externo = /^https?:/.test(p.href);
-    var tag = p.href ? 'a' : 'div';
-    var attrs = p.href ? ' href="' + p.href + '"' + (externo ? ' target="_blank" rel="noopener"' : '') : '';
-    var seta = p.href ? '<i aria-hidden="true">' + (externo ? '↗' : '→') + '</i>' : '';
-    var f = FICHA[p.nome] || ['', '#161616'];
-    var cheia = f[1] === 'cheia';
-    var quadro = cheia ? '' : ' style="background:' + f[1] + '"';
-    var pos = cheia && f[2] ? ' style="object-position:' + f[2] + '"' : '';
-    return '<li class="biblio_item">' +
-      '<' + tag + ' class="biblio_cartao"' + attrs + '>' +
-      '<span class="biblio_img' + (cheia ? ' biblio_img--cheia' : '') + '"' + quadro + '><img src="' + p.img + '" alt=""' + pos + ' loading="lazy" /></span>' +
-      '<span class="biblio_txt"><b>' + p.nome + seta + '</b><em>' + f[0] + '</em></span>' +
-      '<span class="biblio_desc">' + p.desc + '</span>' +
-      '</' + tag + '></li>';
-  }).join('');
+  // no jeito dos cases do site da proof: linhas de 3; clicar abre o case na linha (imagem grande + texto ao
+  // lado) e os outros dois viram faixas escuras; clicar de novo (ou em outro) fecha
+  var cartoes = '';
+  for (var k = 0; k < itens.length; k += 3) {
+    cartoes += '<div class="biblio_linha" data-sel="">' + itens.slice(k, k + 3).map(function (p, n) {
+      var externo = /^https?:/.test(p.href);
+      var f = FICHA[p.nome] || ['', '#161616'];
+      var pos = f[2] || '0% 0%';
+      var link = p.href ? '<a class="biblio_ir" href="' + p.href + '"' + (externo ? ' target="_blank" rel="noopener"' : '') + '>' +
+        (externo ? 'Abrir o site' : 'Ver no portfólio') + ' <span aria-hidden="true">' + (externo ? '↗' : '→') + '</span></a>' : '';
+      return '<article class="biblio_caso" data-n="' + n + '"><div class="biblio_dentro">' +
+        '<button class="biblio_b" type="button" aria-expanded="false" aria-label="' + p.nome + ': ' + f[0] + '">' +
+        '<span class="biblio_v"><img src="' + p.img + '" alt="" style="object-position:' + pos + '" loading="lazy" /></span>' +
+        '<span class="biblio_n"><b>' + p.nome + '</b><i>' + f[0] + '</i></span></button>' +
+        '<div class="biblio_d"><p>' + p.desc + '</p>' + link + '</div>' +
+        '</div></article>';
+    }).join('') + '</div>';
+  }
   tela.innerHTML =
     '<div class="biblio_cortina" aria-hidden="true"></div>' +
     '<div class="biblio_fundo">' +
@@ -77,7 +79,7 @@
         '<h2 class="biblio_titulo"><span>Projetos</span><small>' + String(itens.length).padStart(2, '0') + ' trabalhos</small></h2>' +
         '<button type="button" class="biblio_fechar" aria-label="Fechar projetos">Fechar <span aria-hidden="true">✕</span></button>' +
       '</div>' +
-      '<ul class="biblio_grade">' + cartoes + '</ul>' +
+      '<div class="biblio_grade">' + cartoes + '</div>' +
     '</div>';
   document.body.appendChild(tela);
 
@@ -85,7 +87,7 @@
   var fundo = tela.querySelector('.biblio_fundo');
   var titulo = tela.querySelector('.biblio_titulo span');
   var fechar = tela.querySelector('.biblio_fechar');
-  var lis = tela.querySelectorAll('.biblio_item');
+  var lis = tela.querySelectorAll('.biblio_caso');
   var EASE = 'expo.inOut';
   var tl = gsap.timeline();
   var aberto = false;
@@ -148,7 +150,24 @@
   fechar.addEventListener('click', function () { fecha(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && aberto) fecha(); });
   // cartão que leva a uma seção da página: fecha a biblioteca e rola até lá
-  tela.querySelectorAll('a.biblio_cartao[href^="#"]').forEach(function (a) {
+  tela.querySelectorAll('.biblio_caso').forEach(function (caso) {
+    var b = caso.querySelector('.biblio_b');
+    b.addEventListener('click', function () {
+      var linha = caso.parentNode;
+      var ja = caso.classList.contains('aberto');
+      tela.querySelectorAll('.biblio_caso.aberto').forEach(function (c) {
+        c.classList.remove('aberto'); c.querySelector('.biblio_b').setAttribute('aria-expanded', 'false');
+        c.parentNode.dataset.sel = '';
+      });
+      if (ja) return;
+      caso.classList.add('aberto');
+      b.setAttribute('aria-expanded', 'true');
+      linha.dataset.sel = caso.dataset.n;
+      var d = caso.querySelector('.biblio_d');
+      gsap.fromTo(d.children, { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .6, delay: .25, ease: 'expo.out', stagger: .06 });
+    });
+  });
+  tela.querySelectorAll('a.biblio_ir[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
       var h = a.getAttribute('href');
