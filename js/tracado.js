@@ -11,6 +11,14 @@
   var tempo = sec.querySelector('.tracado_tempo');
   var pedal = sec.querySelector('.tracado_pedal');
   var reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // sem o mini-mapa (o vídeo agora é o próprio site): só toca e pausa o vídeo conforme a seção aparece
+  if (!path) {
+    if (video) new IntersectionObserver(function (en) {
+      if (en[0].isIntersecting) { video.preload = 'auto'; var pr = video.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      else video.pause();
+    }, { threshold: 0.15 }).observe(sec);
+    return;
+  }
   var VOLTA = 90.948, N = 600;
 
   // amostra a pista, mede a curvatura e monta o perfil de velocidade (limite de curva + freada/aceleração)
