@@ -4397,3 +4397,158 @@ body::-webkit-scrollbar {
     clip-path: polygon(0 0, calc(100% - 1.2rem) 0, 100% 1.2rem, 100% 100%, 1.2rem 100%, 0 calc(100% - 1.2rem));
   }
 }
+
+/* ===================== Traçado (sim racing) =====================
+   Escura e menor que a Becca: texto | tela chanfrada com os replays de drone e o mini-mapa com o ponto de luz. */
+.tracado {
+  position: relative;
+  padding: clamp(4rem, 7vw, 7rem) 0;
+  background: #0e0e0f;
+  color: #e6e3dc;
+  overflow: hidden;
+}
+/* faixas de velocidade inclinadas no canto, como pintura de carro */
+.tracado:before {
+  content: "";
+  position: absolute;
+  right: -6vw;
+  top: 0;
+  width: 38vw;
+  height: 100%;
+  background: repeating-linear-gradient(-62deg, transparent 0 2.2rem, rgba(255, 106, 43, .07) 2.2rem 2.5rem);
+  pointer-events: none;
+}
+.tracado .container { position: relative; z-index: 1; }
+.tracado_palco {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr);
+  gap: clamp(2rem, 4vw, 4.5rem);
+  align-items: center;
+}
+.tracado_marca {
+  margin: 0 0 .9rem;
+  font-weight: 800;
+  font-style: italic;
+  font-size: .9rem;
+  letter-spacing: .42em;
+  color: var(--laranja);
+}
+.tracado_titulo {
+  margin: 0 0 1.4rem;
+  font-size: clamp(2.6rem, 4.6vw, 5.2rem);
+  font-weight: 800;
+  font-style: italic;
+  line-height: .9;
+  letter-spacing: -.03em;
+  text-transform: uppercase;
+}
+.tracado_desc {
+  max-width: 34rem;
+  margin: 0 0 2rem;
+  font-size: clamp(.95rem, 1.05vw, 1.08rem);
+  line-height: 1.55;
+  color: rgba(230, 227, 220, .66);
+}
+.tracado_desc b { color: #e6e3dc; font-weight: 600; }
+.tracado_dados {
+  display: flex;
+  gap: clamp(1.2rem, 2.4vw, 2.6rem);
+  margin: 0 0 2.2rem;
+  padding: 1.1rem 0 0;
+  list-style: none;
+  border-top: 1px solid rgba(230, 227, 220, .14);
+}
+.tracado_dados li { display: flex; align-items: flex-start; gap: .55rem; }
+.tracado_dados b {
+  font-size: clamp(2rem, 3vw, 3rem);
+  font-weight: 800;
+  font-style: italic;
+  line-height: .85;
+  letter-spacing: -.03em;
+}
+.tracado_dados span {
+  font-size: .68rem;
+  line-height: 1.35;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(230, 227, 220, .55);
+}
+.tracado_ir {
+  --corte: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: .9rem;
+  padding: .95em 1.3em .95em 1.5em;
+  background: var(--laranja);
+  color: #111;
+  font-weight: 700;
+  font-size: .85rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  clip-path: polygon(var(--corte) 0, 100% 0, 100% calc(100% - var(--corte)), calc(100% - var(--corte)) 100%, 0 100%, 0 var(--corte));
+  transition: background .45s var(--suave), color .45s var(--suave);
+}
+.tracado_ir svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: square; transition: transform .45s var(--suave); }
+.tracado_ir:hover { background: #e6e3dc; color: #111; }
+.tracado_ir:hover svg { transform: rotate(-45deg); }
+
+.tracado_tela {
+  --corte: 2.2rem;
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  background: #000 url("../images/projects/tracado.jpg") center / cover;
+  clip-path: polygon(0 0, calc(100% - var(--corte)) 0, 100% var(--corte), 100% 100%, var(--corte) 100%, 0 calc(100% - var(--corte)));
+}
+.tracado_tela video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tracado_tela:after { /* escurece embaixo para o HUD ler bem */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0, 0, 0, .72) 0%, rgba(0, 0, 0, 0) 42%);
+  pointer-events: none;
+}
+.tracado_hud {
+  position: absolute;
+  z-index: 1;
+  left: clamp(1rem, 2.2vw, 2rem);
+  right: clamp(1rem, 2.2vw, 2rem);
+  bottom: clamp(1rem, 2vw, 1.8rem);
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(1rem, 2vw, 1.6rem);
+}
+.tracado_mapa { width: clamp(5.5rem, 10vw, 8.5rem); aspect-ratio: 1; }
+.tracado_mapa svg { width: 100%; height: 100%; overflow: visible; }
+.tracado_base { fill: none; stroke: rgba(230, 227, 220, .28); stroke-width: 5; stroke-linejoin: round; }
+.tracado_rastro { fill: none; stroke: var(--laranja); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 70 1000; filter: drop-shadow(0 0 4px rgba(255, 106, 43, .9)); }
+.tracado_ponto { fill: #fff; filter: drop-shadow(0 0 5px #fff); }
+.tracado_leitura { display: flex; flex-direction: column; gap: .3rem; padding-bottom: .3rem; }
+.tracado_pista { font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(230, 227, 220, .7); }
+.tracado_tempo { font-size: clamp(1.5rem, 2.6vw, 2.4rem); font-weight: 800; font-style: italic; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.02em; color: #fff; }
+.tracado_pedal {
+  align-self: flex-start;
+  padding: .32em .7em;
+  font-size: .66rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  color: #111;
+  background: #3ddc84;
+  transform: skewX(-12deg);
+}
+.tracado_pedal[data-pedal="freio"] { background: #ff3b3b; color: #fff; }
+.tracado_pedal[data-pedal="curva"] { background: #ffc531; }
+
+@media (max-width: 900px) {
+  .tracado_palco { grid-template-columns: 1fr; }
+  .tracado_tela { order: -1; }
+  .tracado_dados { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { .tracado_rastro { display: none; } }
+.tracado_ir, .tracado_ir:hover { text-decoration: none; }
+@media (max-width: 600px) {
+  .tracado_mapa { width: 4.2rem; }
+  .tracado_tempo { font-size: 1.3rem; }
+  .tracado_pista { font-size: .58rem; }
+  .tracado_hud { left: .8rem; bottom: .7rem; gap: .7rem; }
+}
