@@ -4450,6 +4450,8 @@ body::-webkit-scrollbar {
   color: rgba(230, 227, 220, .66);
 }
 .tracado_desc b { color: #e6e3dc; font-weight: 600; }
+.tracado_desc { margin-bottom: .85rem; }
+.tracado_desc:last-of-type { margin-bottom: 2rem; }
 .tracado_dados {
   display: flex;
   gap: clamp(1.2rem, 2.4vw, 2.6rem);
