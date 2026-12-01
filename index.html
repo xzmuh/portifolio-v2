@@ -34,7 +34,7 @@
   <link href="css/footer.css?v=20261008" rel="stylesheet" type="text/css" />
   <link href="css/xreveal.css?v=20261201" rel="stylesheet" type="text/css" />
   <link href="css/pixel-seam.css" rel="stylesheet" type="text/css" />
-  <link href="css/tema.css?v=20261201i" rel="stylesheet" type="text/css" />
+  <link href="css/tema.css?v=20261201k" rel="stylesheet" type="text/css" />
   <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com" rel="preconnect" />
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="anonymous" />
@@ -810,6 +810,46 @@
               </div>
             </article>
           </div>
+        </div>
+      </section>
+      <!-- Projeto em destaque: Maison Clinics (marca e espaço), no mesmo molde da Beauty: capítulos à
+           esquerda e a imagem grande à direita, trocando sozinha (js/maison.js). Só imagens, sem dado da empresa. -->
+      <section id="maison" class="beauty maison" aria-labelledby="maison-titulo" data-maison>
+        <div class="grade" aria-hidden="true"></div>
+        <div class="container">
+          <p class="secao_rotulo secao_rotulo--escuro surge"><b>Projeto em destaque</b><span>Marca e espaço &middot; clínica de estética</span></p>
+          <header class="beauty_topo surge">
+            <div>
+              <p class="beauty_nome">Maison Clinics</p>
+              <h2 id="maison-titulo" class="beauty_titulo">Uma marca <em class="hl">do zero</em></h2>
+            </div>
+            <div class="beauty_intro">
+              <p>A identidade inteira de uma clínica de estética: <b>o símbolo, as cores, as letras, a papelaria e o jeito de
+                falar</b>, num manual de marca. E a clínica pensada em <b>3D</b>, da recepção ao quadro de anatomia em vidro.</p>
+            </div>
+          </header>
+
+          <div class="beauty_palco surge" style="--i:1">
+            <ol class="beauty_caps" aria-label="Partes do projeto">
+              <li><button type="button" data-m="0"><span>01</span><b>Símbolo</b><small>um portal com o M</small><i></i></button></li>
+              <li><button type="button" data-m="1"><span>02</span><b>Construção</b><small>grade, medidas e a letra</small><i></i></button></li>
+              <li><button type="button" data-m="2"><span>03</span><b>Papelaria</b><small>sacola, envelope e cartão</small><i></i></button></li>
+              <li><button type="button" data-m="3"><span>04</span><b>Recepção em 3D</b><small>a marca já no espaço</small><i></i></button></li>
+              <li><button type="button" data-m="4"><span>05</span><b>Quadro em vidro</b><small>a arte para a parede</small><i></i></button></li>
+              <li><button type="button" data-m="5"><span>06</span><b>Detalhe</b><small>rosto e anatomia</small><i></i></button></li>
+            </ol>
+
+            <figure class="beauty_tela maison_tela">
+              <img src="images/projects/maison/cap-simbolo.webp" alt="O símbolo da marca: um portal com o M, em metal e em off-white" class="ativa" loading="lazy" />
+              <img src="images/projects/maison/cap-construcao.webp" alt="A construção do símbolo na grade e a letra da marca" loading="lazy" />
+              <img src="images/projects/maison/cap-papelaria.webp" alt="Sacola, envelopes e cartões com a marca" loading="lazy" />
+              <img src="images/projects/maison/cap-recepcao.webp" alt="Recepção da clínica em 3D, com a marca na parede" loading="lazy" />
+              <img src="images/projects/maison/cap-quadro.webp" alt="Quadro de anatomia em vidro na parede da sala" loading="lazy" />
+              <img src="images/projects/maison/cap-detalhe.webp" alt="Detalhe da arte de anatomia do quadro" loading="lazy" />
+              <span class="beauty_barra" aria-hidden="true"><i></i></span>
+            </figure>
+          </div>
+
         </div>
       </section>
       <!-- Projeto em destaque: Beauty Exp. (js/beauty.js toca o pitch mudo só com a seção na tela
@@ -1894,6 +1934,7 @@
   <script src="js/rolagem.js?v=20261008u"></script>
   <script src="js/becca.js?v=20261028d"></script>
   <script src="js/beauty.js?v=20261030"></script>
+  <script src="js/maison.js?v=20261201"></script>
   <script src="js/tracado.js?v=20261201b"></script>
   <script src="js/menu.js?v=20261028"></script>
 </body>

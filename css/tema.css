@@ -4562,3 +4562,24 @@ body::-webkit-scrollbar {
 .numeros { padding: clamp(4rem, 7vw, 6.5rem) 0 clamp(4rem, 7vw, 6.5rem); }
 .secao_rotulo--menor b { font-size: clamp(1.4rem, 2vw, 2rem); }
 .secao_rotulo--menor { margin-bottom: clamp(1.4rem, 2.5vw, 2.2rem); }
+
+/* ---------- Maison Clinics: mesma construção da Beauty, nas cores da marca ---------- */
+.beauty.maison { background: #232b1c; color: #f4f0e8; }
+.maison .beauty_nome { color: #c5a878; }
+.maison .beauty_titulo .hl { background: #c5a878; color: #232b1c; }
+.maison .beauty_intro p { color: rgba(244, 240, 232, .72); }
+.maison .beauty_intro b { color: #f4f0e8; }
+.maison .secao_rotulo { border-bottom-color: rgba(244, 240, 232, .85); }
+.maison .secao_rotulo b { color: #f4f0e8; }
+.maison .secao_rotulo span { color: rgba(244, 240, 232, .6); }
+.maison .beauty_caps button { border-color: rgba(244, 240, 232, .14); }
+.maison .beauty_caps i { background: #c5a878; }
+.maison .beauty_barra i { background: #c5a878; }
+.maison .grade { opacity: .5; }
+.maison_tela { aspect-ratio: 16 / 9; background: #1a2015; overflow: hidden; }
+.maison_tela img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0;
+  transform: scale(1.04); transition: opacity .9s ease, transform 6s cubic-bezier(.2, .6, .2, 1); }
+.maison_tela img.ativa { opacity: 1; transform: scale(1); }
+.maison .secao_rotulo b:before { background: #c5a878; }
+.maison .beauty_caps b { background-image: linear-gradient(#c5a878, #c5a878); }
+.maison .beauty_caps .ativo b { color: #232b1c; }
