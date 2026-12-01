@@ -478,7 +478,6 @@ body::-webkit-scrollbar {
 /* foto em P&B; o bloco que revela a foto passa a ser laranja */
 .img-reveal_img.hero_image {
   filter: grayscale(1) contrast(1.08) brightness(70%);
-  object-position: 50% 0%; /* rosto da foto fica ao lado da seta, não atrás */
 }
 
 .img-reveal_block.dark {
