@@ -1037,6 +1037,84 @@
           </div>
         </div>
     </section>
+      <!-- Traçado (js/tracado.js): pista de Interlagos desenhada com o ponto de luz dando a volta, cor = pedal -->
+      <section id="tracado" class="tracado" aria-labelledby="tracado-titulo" data-tracado>
+        <div class="container">
+          <p class="secao_rotulo secao_rotulo--escuro surge"><b>Projeto pessoal</b><span>Sim racing &middot; Assetto Corsa</span></p>
+          <div class="tracado_palco">
+            <div class="tracado_texto surge" style="--i:1">
+              <p class="tracado_marca">TRAÇADO</p>
+              <h2 id="tracado-titulo" class="tracado_titulo">Telemetria<br />de <em class="hl">traçado</em></h2>
+              <p class="tracado_desc">Grava <b>milhares de amostras por volta</b> das IAs no nível máximo do Assetto Corsa: posição na pista,
+                velocidade, freio e acelerador. Uma comparação estatística descarta cortes, tráfego e voltas inconsistentes antes de
+                escolher a referência.</p>
+              <p class="tracado_desc">No site, cada circuito em <b>3D com altimetria real</b> e a telemetria trecho a trecho. No jogo, um
+                <b>plugin projeta a referência no asfalto</b> e calcula a distância de frenagem pela sua velocidade, em tempo real.</p>
+              <ul class="tracado_dados">
+                <li><b>10</b><span>pistas</span></li>
+                <li><b>3</b><span>categorias<br />GT3 · Hyper · F1</span></li>
+                <li><b>20+</b><span>carros por<br />pista</span></li>
+              </ul>
+              <a class="tracado_ir" href="https://tracado.pages.dev" target="_blank" rel="noopener">Abrir o Traçado <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></a>
+            </div>
+            <figure class="tracado_tela tracado_tela--site surge" style="--i:2">
+              <video muted loop playsinline preload="none" poster="images/projects/tracado-site.jpg" aria-label="O site do Traçado: lista de pistas, Interlagos em 3D e o zoom numa curva com onde frear, soltar e acelerar">
+                <source src="images/projects/tracado-site.mp4" type="video/mp4" />
+              </video>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <!-- IA: a Becca (js/becca.js acende as etapas em ordem).
+           Seção clara, para quebrar as duas pretas de cima. -->
+      <section id="ia" class="becca" aria-labelledby="ia-titulo" data-becca>
+        <div class="grade grade--escura" aria-hidden="true"></div>
+        <div class="container">
+          <p class="secao_rotulo surge"><b>Projeto pessoal</b><span>IA de voz no desktop</span></p>
+          <header class="becca_topo surge">
+            <div>
+              <p class="becca_pre">Inspirado em</p>
+              <span class="becca_letreiro" role="img" aria-label="Cyberpunk: Edgerunners"></span>
+              <h2 id="ia-titulo" class="becca_titulo"><span class="becca_so-celular">Becca: </span>Uma IA com<br /><em class="hl">personalidade</em></h2>
+            </div>
+            <div class="becca_intro">
+              <p>A Becca vive no meu desktop: um avatar 3D que <b>conversa comigo por voz</b>, lembra do que
+                eu conto e mexe no PC quando eu peço.</p>
+            </div>
+          </header>
+
+          <div class="becca_chamada surge" style="--i:1">
+            <div class="becca_ficha">
+              <p class="becca_nome">Becca</p>
+              <p class="becca_tese">Recriei a Rebecca, de Cyberpunk: Edgerunners, como uma IA de voz em tempo real.
+                Cada reação, estado emocional e a própria voz foram recriados para ficar <b>o mais próximo possível
+                da personagem do anime</b>, com memória do que eu conto e automação do PC por comando de voz.</p>
+              <ul class="becca_tracos">
+                <li><b>Humor</b><span>muda com a conversa</span></li>
+                <li><b>Ciúme</b><span>reage quando outra pessoa fala</span></li>
+                <li><b>Afinidade</b><span>cresce com o tempo</span></li>
+                <li><b>Memória</b><span>guarda o que importa</span></li>
+              </ul>
+              <a class="becca_ler" href="sobre/becca/" target="_blank" rel="noopener">Ler sobre a Becca <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></a>
+            </div>
+
+            <figure class="becca_retrato">
+              <img src="img/tema/ia-becca-3.webp" alt="A Becca, avatar 3D da IA" loading="lazy" />
+              <span class="becca_selo">Avatar 3D</span>
+            </figure>
+
+            <div class="becca_tempo">
+              <p class="becca_como">Como ela funciona</p>
+              <ol class="becca_etapas">
+                <li data-etapa><span>01</span><div><b>Ouvido</b><small>Whisper na GPU, reconhece a minha voz</small></div></li>
+                <li data-etapa><span>02</span><div><b>Cérebro</b><small>LLM em streaming com a personalidade dela</small></div></li>
+                <li data-etapa><span>03</span><div><b>Voz e corpo</b><small>voz com emoção e risada, avatar VRM com expressões</small></div></li>
+                <li data-etapa><span>04</span><div><b>No PC</b><small>abre jogos, Spotify, YouTube e lembretes</small></div></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
       <section id="experiencias" class="curriculo" aria-labelledby="curriculo-titulo">
         <div class="container curriculo_inner">
           <div class="curriculo_texto surge">
@@ -1118,84 +1196,6 @@
               </a>
                 <a class="curriculo_ler" href="sobre/alphereon/" target="_blank" rel="noopener" aria-label="Ler sobre Alphereon">Ler sobre <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></a></li>
           </ol>
-        </div>
-      </section>
-      <!-- IA: a Becca (js/becca.js acende as etapas em ordem).
-           Seção clara, para quebrar as duas pretas de cima. -->
-      <section id="ia" class="becca" aria-labelledby="ia-titulo" data-becca>
-        <div class="grade grade--escura" aria-hidden="true"></div>
-        <div class="container">
-          <p class="secao_rotulo surge"><b>Projeto pessoal</b><span>IA de voz no desktop</span></p>
-          <header class="becca_topo surge">
-            <div>
-              <p class="becca_pre">Inspirado em</p>
-              <span class="becca_letreiro" role="img" aria-label="Cyberpunk: Edgerunners"></span>
-              <h2 id="ia-titulo" class="becca_titulo"><span class="becca_so-celular">Becca: </span>Uma IA com<br /><em class="hl">personalidade</em></h2>
-            </div>
-            <div class="becca_intro">
-              <p>A Becca vive no meu desktop: um avatar 3D que <b>conversa comigo por voz</b>, lembra do que
-                eu conto e mexe no PC quando eu peço.</p>
-            </div>
-          </header>
-
-          <div class="becca_chamada surge" style="--i:1">
-            <div class="becca_ficha">
-              <p class="becca_nome">Becca</p>
-              <p class="becca_tese">Recriei a Rebecca, de Cyberpunk: Edgerunners, como uma IA de voz em tempo real.
-                Cada reação, estado emocional e a própria voz foram recriados para ficar <b>o mais próximo possível
-                da personagem do anime</b>, com memória do que eu conto e automação do PC por comando de voz.</p>
-              <ul class="becca_tracos">
-                <li><b>Humor</b><span>muda com a conversa</span></li>
-                <li><b>Ciúme</b><span>reage quando outra pessoa fala</span></li>
-                <li><b>Afinidade</b><span>cresce com o tempo</span></li>
-                <li><b>Memória</b><span>guarda o que importa</span></li>
-              </ul>
-              <a class="becca_ler" href="sobre/becca/" target="_blank" rel="noopener">Ler sobre a Becca <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></a>
-            </div>
-
-            <figure class="becca_retrato">
-              <img src="img/tema/ia-becca-3.webp" alt="A Becca, avatar 3D da IA" loading="lazy" />
-              <span class="becca_selo">Avatar 3D</span>
-            </figure>
-
-            <div class="becca_tempo">
-              <p class="becca_como">Como ela funciona</p>
-              <ol class="becca_etapas">
-                <li data-etapa><span>01</span><div><b>Ouvido</b><small>Whisper na GPU, reconhece a minha voz</small></div></li>
-                <li data-etapa><span>02</span><div><b>Cérebro</b><small>LLM em streaming com a personalidade dela</small></div></li>
-                <li data-etapa><span>03</span><div><b>Voz e corpo</b><small>voz com emoção e risada, avatar VRM com expressões</small></div></li>
-                <li data-etapa><span>04</span><div><b>No PC</b><small>abre jogos, Spotify, YouTube e lembretes</small></div></li>
-              </ol>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- Traçado (js/tracado.js): pista de Interlagos desenhada com o ponto de luz dando a volta, cor = pedal -->
-      <section id="tracado" class="tracado" aria-labelledby="tracado-titulo" data-tracado>
-        <div class="container">
-          <p class="secao_rotulo secao_rotulo--escuro surge"><b>Projeto pessoal</b><span>Sim racing &middot; Assetto Corsa</span></p>
-          <div class="tracado_palco">
-            <div class="tracado_texto surge" style="--i:1">
-              <p class="tracado_marca">TRAÇADO</p>
-              <h2 id="tracado-titulo" class="tracado_titulo">Telemetria<br />de <em class="hl">traçado</em></h2>
-              <p class="tracado_desc">Grava <b>milhares de amostras por volta</b> das IAs no nível máximo do Assetto Corsa: posição na pista,
-                velocidade, freio e acelerador. Uma comparação estatística descarta cortes, tráfego e voltas inconsistentes antes de
-                escolher a referência.</p>
-              <p class="tracado_desc">No site, cada circuito em <b>3D com altimetria real</b> e a telemetria trecho a trecho. No jogo, um
-                <b>plugin projeta a referência no asfalto</b> e calcula a distância de frenagem pela sua velocidade, em tempo real.</p>
-              <ul class="tracado_dados">
-                <li><b>10</b><span>pistas</span></li>
-                <li><b>3</b><span>categorias<br />GT3 · Hyper · F1</span></li>
-                <li><b>20+</b><span>carros por<br />pista</span></li>
-              </ul>
-              <a class="tracado_ir" href="https://tracado.pages.dev" target="_blank" rel="noopener">Abrir o Traçado <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></a>
-            </div>
-            <figure class="tracado_tela tracado_tela--site surge" style="--i:2">
-              <video muted loop playsinline preload="none" poster="images/projects/tracado-site.jpg" aria-label="O site do Traçado: lista de pistas, Interlagos em 3D e o zoom numa curva com onde frear, soltar e acelerar">
-                <source src="images/projects/tracado-site.mp4" type="video/mp4" />
-              </video>
-            </figure>
-          </div>
         </div>
       </section>
     </div>
