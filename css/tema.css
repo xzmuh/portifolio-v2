@@ -4557,3 +4557,8 @@ body::-webkit-scrollbar {
 
 /* Traçado e Becca: sem o "Projeto pessoal" grande, só a linha que diz o que é o projeto */
 .secao_rotulo--so-texto { margin-bottom: clamp(1.6rem, 3vw, 2.6rem); padding-bottom: .8rem; border-bottom-width: 1px; }
+
+/* "Em números": título menor em cima e o mesmo respiro em cima e embaixo */
+.numeros { padding: clamp(4rem, 7vw, 6.5rem) 0 clamp(4rem, 7vw, 6.5rem); }
+.secao_rotulo--menor b { font-size: clamp(1.4rem, 2vw, 2rem); }
+.secao_rotulo--menor { margin-bottom: clamp(1.4rem, 2.5vw, 2.2rem); }
