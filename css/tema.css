@@ -4556,60 +4556,46 @@ body::-webkit-scrollbar {
 }
 
 /* ---------- biblioteca de projetos (js/biblioteca.js): abre pelo "Projetos" do menu ----------
-   Mesma linguagem da seção de projetos: cinza do site, prints soltos em P&B (cor no hover),
-   nome em negrito maiúsculo com o fio laranja ao lado. Os prints ficam levemente tortos. */
+   No jeito dos cases do site da proof: grade reta de 3 colunas, quadro da imagem igual para todos,
+   nome à esquerda e o tipo à direita. Print de tela entra inteiro, como janela, sobre a cor da borda dele. */
 .biblio { position: fixed; inset: 0; z-index: 9000; }
 .biblio[hidden] { display: none; }
 .biblio_cortina { position: absolute; inset: 0; background: var(--laranja); }
-.biblio_fundo {
-  position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
-  background: var(--cinza); color: var(--tinta);
-}
-.biblio_topo {
-  position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 2rem;
-  padding: 1.6rem clamp(1.2rem, 9vw, 11rem); background: var(--cinza);
-  border-bottom: 1px solid rgba(18, 18, 18, .14);
-}
-.biblio_titulo { display: flex; align-items: baseline; gap: 1.1rem; margin: 0; overflow: hidden; font-family: var(--fonte); }
-.biblio_titulo span { display: block; font-size: clamp(1.6rem, 2.2vw, 2.4rem); font-weight: 800; line-height: 1; letter-spacing: -.03em; text-transform: uppercase; }
-.biblio_titulo small { font-size: .95rem; font-weight: 400; letter-spacing: .04em; text-transform: uppercase; color: rgba(18, 18, 18, .55); }
-.biblio_fechar {
-  display: inline-flex; align-items: center; gap: .55rem; padding: 0; border: 0; background: none; color: var(--tinta);
-  font: inherit; font-size: 1rem; letter-spacing: .02em; text-transform: uppercase; cursor: pointer;
-}
-.biblio_fechar span { display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; background: var(--tinta); color: var(--cinza);
+.biblio_fundo { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
+  background: var(--preto); color: #ecebe6; }
+.biblio_topo { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+  padding: 1.4rem clamp(1.2rem, 5vw, 6rem); background: rgba(17, 17, 17, .92); border-bottom: 1px solid rgba(236, 235, 230, .1); }
+.biblio_titulo { display: flex; align-items: baseline; gap: 1rem; margin: 0; overflow: hidden; font-family: var(--fonte); }
+.biblio_titulo span { display: block; font-size: clamp(1.5rem, 2vw, 2.2rem); font-weight: 800; line-height: 1; letter-spacing: -.03em; text-transform: uppercase; }
+.biblio_titulo small { font-size: .95rem; letter-spacing: .04em; text-transform: uppercase; color: rgba(236, 235, 230, .5); }
+.biblio_fechar { display: inline-flex; align-items: center; gap: .6rem; padding: 0; border: 0; background: none; color: inherit;
+  font: inherit; font-size: 1rem; text-transform: uppercase; cursor: pointer; }
+.biblio_fechar span { display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; background: #ecebe6; color: var(--preto);
   font-size: .9rem; transition: background .3s, transform .5s cubic-bezier(.2,.8,.2,1); }
 .biblio_fechar:hover span, .biblio_fechar:focus-visible span { background: var(--laranja); transform: rotate(90deg); }
-.biblio_grade {
-  list-style: none; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr);
-  gap: clamp(3rem, 6vw, 6.5rem) clamp(2rem, 4vw, 4.5rem);
-  padding: clamp(3rem, 6vw, 5.5rem) clamp(1.2rem, 9vw, 11rem) clamp(5rem, 9vw, 9rem);
-}
-.biblio_item { transform: rotate(var(--r)); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
-.biblio_item:nth-child(3n+2) { margin-top: clamp(3rem, 7vw, 8rem); }
-.biblio_item:nth-child(3n) { margin-top: clamp(1.2rem, 3vw, 3.5rem); }
-.biblio_item:hover, .biblio_item:focus-within { transform: rotate(0deg) translateY(-.5rem); }
-.biblio_cartao { display: block; color: inherit; text-decoration: none; outline: none; }
-.biblio_img { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #c9c9c9; box-shadow: 0 1.6rem 3rem -1.4rem rgba(18,18,18,.45); }
-.biblio_img img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1); transform: scale(1.01);
-  transition: filter .6s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
-.biblio_item:hover .biblio_img img, .biblio_cartao:focus-visible .biblio_img img { filter: none; transform: scale(1.06); }
-.biblio_txt { display: block; margin-top: 1.1rem; padding-right: .9rem; border-right: 2px solid var(--laranja); text-align: right; }
-.biblio_txt b { display: flex; justify-content: flex-end; align-items: baseline; gap: .6rem; font-size: clamp(1.15rem, 1.5vw, 1.55rem);
-  font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; line-height: 1.05; }
-.biblio_txt b i { order: -1; font-style: normal; font-weight: 400; color: var(--laranja); transition: transform .4s; }
-.biblio_item:hover .biblio_txt b i { transform: translate(.15em, -.15em); }
-.biblio_txt > span { display: block; margin-top: .5rem; font-size: 1rem; line-height: 1.45; color: rgba(18, 18, 18, .6); }
-@media (max-width: 991px) {
-  .biblio_grade { grid-template-columns: repeat(2, 1fr); }
-  .biblio_item:nth-child(3n+2), .biblio_item:nth-child(3n) { margin-top: 0; }
-  .biblio_item:nth-child(even) { margin-top: 3rem; }
-}
+.biblio_grade { list-style: none; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+  padding: 2rem clamp(1.2rem, 5vw, 6rem) 5rem; }
+.biblio_cartao { display: flex; flex-direction: column; height: 100%; padding: .45rem .45rem 1.2rem; background: #191919; color: inherit;
+  text-decoration: none; outline: none; border: 1px solid transparent; transition: border-color .35s, background .35s; }
+a.biblio_cartao:hover, a.biblio_cartao:focus-visible { border-color: rgba(255, 106, 43, .6); background: #1d1d1d; }
+.biblio_img { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; padding: 6% 5% 0; }
+.biblio_img img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%;
+  filter: drop-shadow(0 1rem 1.6rem rgba(0, 0, 0, .35)); transition: transform .8s cubic-bezier(.2,.8,.2,1); transform-origin: 50% 100%; }
+.biblio_img--cheia { padding: 0; }
+.biblio_img--cheia img { object-fit: cover; filter: none; }
+.biblio_cartao:hover .biblio_img img { transform: scale(1.04); }
+.biblio_txt { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 1.1rem .75rem 0; }
+.biblio_txt b { display: inline-flex; align-items: baseline; gap: .45rem; font-size: clamp(1.15rem, 1.45vw, 1.5rem); font-weight: 700;
+  letter-spacing: -.02em; line-height: 1.1; }
+.biblio_txt b i { font-style: normal; font-weight: 400; font-size: .85em; color: var(--laranja); transition: transform .35s; }
+.biblio_cartao:hover .biblio_txt b i { transform: translate(.12em, -.12em); }
+.biblio_txt em { font-style: normal; font-size: .95rem; color: rgba(236, 235, 230, .55); text-align: right; white-space: nowrap; }
+.biblio_desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  margin: .55rem .75rem 0; font-size: .95rem; line-height: 1.45; color: rgba(236, 235, 230, .42); }
+@media (max-width: 991px) { .biblio_grade { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) {
   .biblio_topo { padding: 1rem 1.2rem; }
   .biblio_titulo small { display: none; }
-  .biblio_grade { grid-template-columns: 1fr; gap: 3rem; padding: 2rem 1.2rem 4rem; }
-  .biblio_item { transform: rotate(calc(var(--r) * .5)); }
-  .biblio_item:nth-child(even) { margin-top: 0; }
+  .biblio_grade { grid-template-columns: 1fr; padding: 1.2rem 1.2rem 4rem; }
+  .biblio_txt em { white-space: normal; }
 }
-@media (prefers-reduced-motion: reduce) { .biblio_item { transform: none; } }

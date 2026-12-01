@@ -1,5 +1,5 @@
 /* Biblioteca de projetos: o "Projetos" do menu abre uma tela própria em vez de rolar até a seção.
-   Cortina laranja sobe, o fundo escuro entra e os cartões caem tortos numa grade de 3 colunas.
+   Cortina laranja sobe, o fundo escuro entra e os cartões sobem numa grade de 3 colunas (no jeito dos cases da proof).
    Os projetos saem da própria seção #works (mais Becca e Traçado), então não há lista duplicada. */
 (function () {
   if (!window.gsap) return;
@@ -15,7 +15,7 @@
     var link = w.querySelector('a[href]');
     if (!img || !nome) return;
     itens.push({
-      nome: nome.textContent.trim(),
+      nome: nome.textContent.replace(/\s+/g, ' ').trim(),
       desc: desc ? desc.textContent.replace(/\s+/g, ' ').trim() : '',
       img: img.getAttribute('src'),
       href: link ? link.getAttribute('href') : ''
@@ -30,7 +30,22 @@
   // os pessoais entram logo depois do primeiro projeto, para a biblioteca não abrir só com sites
   itens.splice(1, 0, extras[0], extras[1]);
 
-  var GIROS = [-1.6, 1.1, -.7, 1.4, -1.2, .6, -.9, 1.5, -1.3, .8, -1.5, 1.1];
+  // tipo curto (direita do nome) e enquadramento: print de tela entra inteiro como janela sobre a cor
+  // da borda dele; foto/arte (Traçado, Becca) preenche o quadro
+  var FICHA = {
+    'Velox CRM': ['CRM para concessionárias', '#23262d'],
+    'Traçado': ['Telemetria de sim racing', 'cheia', '50% 60%'],
+    'Becca': ['IA de voz no desktop', 'cheia', '50% 35%'],
+    'Beauty Exp': ['Sistema para clínicas', '#e7e6e2'],
+    'Sigma CRM': ['CRM de leads', '#e9eaea'],
+    'easynow': ['App de desktop', '#161616'],
+    'Mini Chat IA': ['Chat com IA local', '#0d151c'],
+    'API de Notificações': ['API orientada a eventos', '#161616'],
+    'Freplan': ['Site e catálogo', '#1e1a17'],
+    'Tecnoglass': ['Site institucional', '#1f2a57'],
+    'Dialogi': ['Site de plataforma', '#10273b'],
+    'SigmaCX': ['Site institucional', '#c4cfd0']
+  };
 
   // ---------- tela ----------
   var tela = document.createElement('div');
@@ -44,10 +59,15 @@
     var tag = p.href ? 'a' : 'div';
     var attrs = p.href ? ' href="' + p.href + '"' + (externo ? ' target="_blank" rel="noopener"' : '') : '';
     var seta = p.href ? '<i aria-hidden="true">' + (externo ? '↗' : '→') + '</i>' : '';
-    return '<li class="biblio_item" style="--r:' + GIROS[i % GIROS.length] + 'deg">' +
+    var f = FICHA[p.nome] || ['', '#161616'];
+    var cheia = f[1] === 'cheia';
+    var quadro = cheia ? '' : ' style="background:' + f[1] + '"';
+    var pos = cheia && f[2] ? ' style="object-position:' + f[2] + '"' : '';
+    return '<li class="biblio_item">' +
       '<' + tag + ' class="biblio_cartao"' + attrs + '>' +
-      '<span class="biblio_img"><img src="' + p.img + '" alt="" loading="lazy" /></span>' +
-      '<span class="biblio_txt"><b>' + p.nome + seta + '</b><span>' + p.desc + '</span></span>' +
+      '<span class="biblio_img' + (cheia ? ' biblio_img--cheia' : '') + '"' + quadro + '><img src="' + p.img + '" alt=""' + pos + ' loading="lazy" /></span>' +
+      '<span class="biblio_txt"><b>' + p.nome + seta + '</b><em>' + f[0] + '</em></span>' +
+      '<span class="biblio_desc">' + p.desc + '</span>' +
       '</' + tag + '></li>';
   }).join('');
   tela.innerHTML =
@@ -90,7 +110,7 @@
       .set(cortina, { yPercent: -100 })
       .fromTo(titulo, { yPercent: 110 }, { yPercent: 0, duration: .7, ease: 'expo.out' }, '-=.25')
       .fromTo(fechar, { autoAlpha: 0 }, { autoAlpha: 1, duration: .4 }, '<')
-      .fromTo(lis, { y: 160, rotate: function (i) { return GIROS[i % GIROS.length] * 6; }, autoAlpha: 0 },
+      .fromTo(lis, { y: 120, autoAlpha: 0 },
         { y: 0, rotate: 0, autoAlpha: 1, duration: .9, ease: 'expo.out', stagger: .05, clearProps: 'transform' }, '<+=.05')
       .add(function () { fechar.focus({ preventScroll: true }); });
   }
