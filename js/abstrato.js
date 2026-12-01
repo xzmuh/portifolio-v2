@@ -15,7 +15,7 @@
 
   function medir() {
     var r = canvas.getBoundingClientRect();
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    dpr = 1; // pontos e manchas suaves: resolução da tela basta, e pesa bem menos para a placa de vídeo
     W = r.width; H = r.height;
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);

@@ -9,11 +9,11 @@
   var W = 0, H = 0, dpr = 1, cols = 0, rows = 0;
   var visivel = true, rodando = false, t = 0, ultimo = 0;
   var mouse = { x: -9999, y: -9999, forca: 0, alvo: 0 };
-  var custo = 0, lento = false, pulo = false;
+  var custo = 0, lento = false, pulo = 0;
 
   function medir() {
     var r = canvas.getBoundingClientRect();
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    dpr = 1; // pontos e manchas suaves: resolução da tela basta, e pesa bem menos para a placa de vídeo
     W = r.width; H = r.height;
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
@@ -91,8 +91,9 @@
     mouse.forca += (mouse.alvo - mouse.forca) * 0.06;
     // máquina lenta: se desenhar está custando caro, redesenha um quadro sim, um não (a onda é lenta,
     // não dá para ver a diferença, e o resto da página para de engasgar). Máquina rápida fica em 60.
-    pulo = !pulo;
-    if (!(lento && pulo)) {
+    // a onda é lenta: 30 quadros por segundo bastam (15 se a máquina estiver sofrendo)
+    pulo = (pulo + 1) % (lento ? 4 : 2);
+    if (pulo === 0) {
       var c0 = performance.now();
       desenhar();
       custo = custo * 0.9 + (performance.now() - c0) * 0.1;
