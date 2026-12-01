@@ -30,7 +30,7 @@
   // os pessoais entram logo depois do primeiro projeto, para a biblioteca não abrir só com sites
   itens.splice(1, 0, extras[0], extras[1]);
 
-  var GIROS = [-3.2, 2.1, -1.4, 2.8, -2.4, 1.2, -1.8, 3, -2.6, 1.6, -3, 2.2];
+  var GIROS = [-1.6, 1.1, -.7, 1.4, -1.2, .6, -.9, 1.5, -1.3, .8, -1.5, 1.1];
 
   // ---------- tela ----------
   var tela = document.createElement('div');
@@ -46,7 +46,6 @@
     var seta = p.href ? '<i aria-hidden="true">' + (externo ? '↗' : '→') + '</i>' : '';
     return '<li class="biblio_item" style="--r:' + GIROS[i % GIROS.length] + 'deg">' +
       '<' + tag + ' class="biblio_cartao"' + attrs + '>' +
-      '<span class="biblio_n">' + String(i + 1).padStart(2, '0') + '</span>' +
       '<span class="biblio_img"><img src="' + p.img + '" alt="" loading="lazy" /></span>' +
       '<span class="biblio_txt"><b>' + p.nome + seta + '</b><span>' + p.desc + '</span></span>' +
       '</' + tag + '></li>';
@@ -55,7 +54,7 @@
     '<div class="biblio_cortina" aria-hidden="true"></div>' +
     '<div class="biblio_fundo">' +
       '<div class="biblio_topo">' +
-        '<h2 class="biblio_titulo">Projetos<sup>' + itens.length + '</sup></h2>' +
+        '<h2 class="biblio_titulo"><span>Projetos</span><small>' + String(itens.length).padStart(2, '0') + ' trabalhos</small></h2>' +
         '<button type="button" class="biblio_fechar" aria-label="Fechar projetos">Fechar <span aria-hidden="true">✕</span></button>' +
       '</div>' +
       '<ul class="biblio_grade">' + cartoes + '</ul>' +
@@ -64,7 +63,7 @@
 
   var cortina = tela.querySelector('.biblio_cortina');
   var fundo = tela.querySelector('.biblio_fundo');
-  var titulo = tela.querySelector('.biblio_titulo');
+  var titulo = tela.querySelector('.biblio_titulo span');
   var fechar = tela.querySelector('.biblio_fechar');
   var lis = tela.querySelectorAll('.biblio_item');
   var EASE = 'expo.inOut';
@@ -91,7 +90,7 @@
       .set(cortina, { yPercent: -100 })
       .fromTo(titulo, { yPercent: 110 }, { yPercent: 0, duration: .7, ease: 'expo.out' }, '-=.25')
       .fromTo(fechar, { autoAlpha: 0 }, { autoAlpha: 1, duration: .4 }, '<')
-      .fromTo(lis, { y: 140, rotate: function (i) { return GIROS[i % GIROS.length] * 4; }, autoAlpha: 0 },
+      .fromTo(lis, { y: 160, rotate: function (i) { return GIROS[i % GIROS.length] * 6; }, autoAlpha: 0 },
         { y: 0, rotate: 0, autoAlpha: 1, duration: .9, ease: 'expo.out', stagger: .05, clearProps: 'transform' }, '<+=.05')
       .add(function () { fechar.focus({ preventScroll: true }); });
   }
