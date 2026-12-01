@@ -15,7 +15,7 @@
   var tela = section.querySelector('.xreveal-svg');
   var ctx = tela.getContext('2d');
   // camadas prontas: o gradiente (fixo) e o texto (desliza; desenhado centrado e deslocado no quadro)
-  var camadaGrad = document.createElement('canvas');
+  var grad = null; // gradiente em coordenadas da tela, usado direto no traço (sem camada de tela cheia)
   var camadaTexto = document.createElement('canvas');
   var CORES = [[0, '#ffd2b8'], [.28, '#ff8a4f'], [.55, '#ff6a2b'], [.82, '#f2551a'], [1, '#d9d9d9']];
 
@@ -76,16 +76,15 @@
   function measure() {
     W = pin.clientWidth;
     HH = pin.clientHeight;
-    // resolução limitada: a forma é grande e lisa, 1.5x já fica nítido e pesa bem menos que 3x
-    DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+    // resolução 1x: a forma é grande e lisa e o texto é enorme; em tela cheia cada quadro
+    // pintava 2,25x mais pixels a 1.5x, e era isso que travava em placa de vídeo fraca
+    DPR = 1;
     prepara(tela);
-    var g = prepara(camadaGrad);
     // mesmo gradiente do SVG antigo (translate(-0.08) scale(1.15) na largura)
-    var lg = g.createLinearGradient(-0.08 * W, 0, 1.07 * W, 0);
-    CORES.forEach(function (c) { lg.addColorStop(c[0], c[1]); });
-    g.fillStyle = lg;
-    g.fillRect(0, 0, W, HH);
+    grad = ctx.createLinearGradient(-0.08 * W, 0, 1.07 * W, 0);
+    CORES.forEach(function (c) { grad.addColorStop(c[0], c[1]); });
     desenhaTexto();
+    sujo = [0, 0, W, HH];
     desenha();
   }
 
@@ -131,33 +130,44 @@
     c.setTransform(DPR, 0, 0, DPR, 0, 0);
     c.globalCompositeOperation = 'source-over';
     c.globalAlpha = 1;
-    c.clearRect(0, 0, W, HH);
+    // apaga só o que foi pintado no quadro anterior (no começo o M ocupa pouco da tela)
+    if (sujo) c.clearRect(sujo[0], sujo[1], sujo[2], sujo[3]);
 
-    // 1. a forma (o M e o círculo que fecha), em branco
-    c.save();
-    c.translate(W / 2 + shake * s0, HH / 2 + floor);
-    c.rotate(rot * Math.PI / 180);
-    c.scale(scale, scale);
-    c.lineWidth = largura;
+    // 1. a forma (o M e o círculo que fecha) já com o gradiente da tela: o caminho é levado para
+    // coordenadas de tela, então o gradiente fica parado enquanto a forma gira e cresce
+    var cx = W / 2 + shake * s0, cy = HH / 2 + floor;
+    var m = new DOMMatrix().translate(cx, cy).rotate(rot).scale(scale, scale);
+    var tela_ = new Path2D();
+    tela_.addPath(forma, m);
+    c.lineWidth = largura * scale;
     c.lineCap = 'square';
     c.lineJoin = 'miter';
     c.miterLimit = 10;
-    c.strokeStyle = '#fff';
-    c.stroke(forma);
-    c.restore();
+    c.strokeStyle = grad;
+    c.stroke(tela_);
     if (raio > 0) {
       c.beginPath();
       c.arc(W / 2, HH / 2, raio, 0, Math.PI * 2);
-      c.fillStyle = '#fff';
+      c.fillStyle = grad;
       c.fill();
     }
 
-    // 2. o gradiente só onde tem forma, e o texto só por cima dela
-    c.setTransform(1, 0, 0, 1, 0, 0);
-    c.globalCompositeOperation = 'source-in';
-    c.drawImage(camadaGrad, 0, 0);
-    c.globalCompositeOperation = 'source-atop';
-    c.drawImage(camadaTexto, Math.round(tx * DPR), 0);
+    // área que a forma pode ocupar neste quadro (raio que cobre o M girado, com folga)
+    var meia = (Math.hypot(MW * sx + 12, MH) + largura) * scale + 4;
+    meia = Math.max(meia, raio + 2);
+    var bx = Math.max(0, Math.floor(cx - meia)), by = Math.max(0, Math.floor(cy - meia));
+    var bw = Math.min(W, Math.ceil(cx + meia)) - bx, bh = Math.min(HH, Math.ceil(cy + meia)) - by;
+    sujo = bw > 0 && bh > 0 ? [bx, by, bw, bh] : null;
+
+    // 2. o texto só por cima da forma, e só no pedaço da tela onde ela está
+    if (sujo) {
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.globalCompositeOperation = 'source-atop';
+      var ox = Math.round(tx * DPR);
+      var sx0 = bx - ox, dx0 = bx;
+      if (sx0 < 0) { dx0 -= sx0; bw += sx0; sx0 = 0; }
+      if (bw > 0) c.drawImage(camadaTexto, sx0 * DPR, by * DPR, bw * DPR, bh * DPR, dx0, by, bw, bh);
+    }
 
     // 3. os anéis finos ficam atrás
     if (ringAlpha > 0) {
@@ -172,9 +182,11 @@
         c.stroke();
       });
       c.globalAlpha = 1;
+      sujo = [0, 0, W, HH]; // os anéis passam do quadro da forma
     }
     c.globalCompositeOperation = 'source-over';
   }
+  var sujo = null;
 
   // o ScrollTrigger pode chamar várias vezes por quadro: desenha uma vez só, no próximo quadro
   var pedido = 0;
@@ -185,6 +197,7 @@
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var pinFim = false;
+  var acordaCurva = function () {};
 
   // Borda de baixo do painel: enquanto a página rola (para baixo ou para cima) as pontas sobem e
   // a borda vira uma curva; parando, ela volta a ficar reta. É uma faixa da cor do footer que
@@ -236,12 +249,17 @@
       dobra += (alvo - dobra) * (alvo > dobra ? 0.35 : 0.08);
       if (dobra < 0.003) dobra = 0;
       desenha(dobra * B);
-      if (perto || dobra > 0) requestAnimationFrame(quadro);
+      // durante a animação do M a curva não aparece: não precisa medir a rolagem a cada quadro
+      if ((perto && pinFim) || dobra > 0) requestAnimationFrame(quadro);
       else { rodando = false; ultimoT = 0; }
     }
+    function liga() {
+      if (perto && pinFim && !rodando) { rodando = true; ultimoY = window.scrollY; requestAnimationFrame(quadro); }
+    }
+    acordaCurva = liga;
     new IntersectionObserver(function (es) {
       perto = es[0].isIntersecting;
-      if (perto && !rodando) { rodando = true; ultimoY = window.scrollY; requestAnimationFrame(quadro); }
+      liga();
     }).observe(section);
   })();
 
@@ -264,7 +282,7 @@
       refreshPriority: -1,
       invalidateOnRefresh: true,
       onRefresh: function () { measure(); },
-      onUpdate: function (self) { pinFim = self.progress >= 1; render(self.progress); }
+      onUpdate: function (self) { pinFim = self.progress >= 1; if (pinFim) acordaCurva(); render(self.progress); }
     });
     render(0);
     ScrollTrigger.refresh();

@@ -227,19 +227,17 @@
   var palavras = Array.prototype.slice.call(document.querySelectorAll('.grow-text'));
   if (palavras.length && !calma) {
     palavras.forEach(function (el) { el.classList.add('entra'); });
-    var pedidoPal = false;
-    var mostraPalavras = function () {
-      pedidoPal = false;
-      var linha = window.innerHeight * 0.85;
-      palavras.forEach(function (el) {
-        el.classList.toggle('on', el.getBoundingClientRect().top < linha);
-      });
-    };
-    window.addEventListener('scroll', function () {
-      if (!pedidoPal) { pedidoPal = true; requestAnimationFrame(mostraPalavras); }
-    }, { passive: true });
-    window.addEventListener('resize', mostraPalavras);
-    mostraPalavras();
+    // antes media todas as palavras a cada quadro de rolagem (forçava o navegador a recalcular a
+    // página inteira o tempo todo); agora o IntersectionObserver avisa só quando cruzam a linha de 85%
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (ents) {
+        var linha = window.innerHeight * 0.85;
+        ents.forEach(function (e) {
+          e.target.classList.toggle('on', e.isIntersecting || e.boundingClientRect.top < linha);
+        });
+      }, { rootMargin: '0px 0px -15% 0px' });
+      palavras.forEach(function (el) { io.observe(el); });
+    } else palavras.forEach(function (el) { el.classList.add('on'); });
   }
 
   // header: texto escuro sobre as seções claras, claro sobre as escuras

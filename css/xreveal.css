@@ -13,7 +13,6 @@
   height: 100vh;
   overflow: hidden;
   background: #161616;
-  will-change: border-radius;
 }
 
 /* borda curva de baixo (js/xreveal.js): a faixa tem a cor do footer */
@@ -35,4 +34,5 @@
   width: 100%;
   height: 100%;
   display: block;
+  transform: translateZ(0); /* camada própria: redesenhar o canvas não repinta o resto da tela */
 }
