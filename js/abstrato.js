@@ -11,6 +11,7 @@
   var W = 0, H = 0, dpr = 1, PASSO = 14;
   var visivel = true, rodando = false, t = 0, ultimo = 0, antes = 0;
   var mouse = { x: -9999, y: -9999, forca: 0, alvo: 0 };
+  var custo = 0;
 
   function medir() {
     var r = canvas.getBoundingClientRect();
@@ -32,11 +33,19 @@
   }
 
   // forma das manchas: duas bolhas que andam devagar, com a borda roída por um ruído em blocos
+  var bolhas = [{ x: 0, y: 0, r: 1 }, { x: 0, y: 0, r: 1 }];
+  function moverBolhas(tt) {
+    bolhas[0].x = W * (0.9 + Math.sin(tt * 0.13) * 0.03); bolhas[0].y = H * (0.24 + Math.cos(tt * 0.11) * 0.05); bolhas[0].r = Math.min(W, H) * 0.2;
+    bolhas[1].x = W * (0.07 + Math.cos(tt * 0.09) * 0.03); bolhas[1].y = H * (0.8 + Math.sin(tt * 0.12) * 0.04); bolhas[1].r = Math.min(W, H) * 0.16;
+  }
   function mancha(x, y, tt) {
-    var bolhas = [
-      { x: W * (0.9 + Math.sin(tt * 0.13) * 0.03), y: H * (0.24 + Math.cos(tt * 0.11) * 0.05), r: Math.min(W, H) * 0.2 },
-      { x: W * (0.07 + Math.cos(tt * 0.09) * 0.03), y: H * (0.8 + Math.sin(tt * 0.12) * 0.04), r: Math.min(W, H) * 0.16 }
-    ];
+    // a faixa do meio (onde fica o nome) fica limpa: sai antes de qualquer conta
+    var meio = Math.abs(x / W - 0.5) * 2;
+    if (meio <= 0.45) {
+      if (mouse.forca <= 0.01) return 0;
+      var qx = x - mouse.x, qy = y - mouse.y;
+      return Math.exp(-(qx * qx + qy * qy) / 15000) * 0.5 * mouse.forca;
+    }
     var m = 0;
     for (var b = 0; b < bolhas.length; b++) {
       var dx = (x - bolhas[b].x) / bolhas[b].r, dy = (y - bolhas[b].y) / bolhas[b].r;
@@ -47,8 +56,6 @@
     var ruido = Math.sin(bx * 12.9898 + by * 78.233 + Math.floor(tt * 0.6 + (bx + by) * 0.3) * 4.1);
     ruido = ruido - Math.floor(ruido);
     m += (ruido - 0.5) * 0.45;
-    // a faixa do meio (onde fica o nome) fica limpa
-    var meio = Math.abs(x / W - 0.5) * 2;
     m *= Math.min(1, Math.max(0, (meio - 0.45) / 0.25));
     // o mouse incha a meia-tinta em volta dele
     if (mouse.forca > 0.01) {
@@ -76,9 +83,9 @@
           // pontos nas quatro arestas, por interpolação
           var cima = [x + p * a / (a - b), y], dir = [x + p, y + p * b / (b - c)];
           var baixo = [x + p * d / (d - c), y + p], esq = [x, y + p * a / (a - d)];
-          var seg = SEGMENTOS[caso];
+          var seg = SEGMENTOS[caso], arestas = [cima, dir, baixo, esq];
           for (var s = 0; s < seg.length; s += 2) {
-            var e1 = [cima, dir, baixo, esq][seg[s]], e2 = [cima, dir, baixo, esq][seg[s + 1]];
+            var e1 = arestas[seg[s]], e2 = arestas[seg[s + 1]];
             ctx.moveTo(e1[0], e1[1]);
             ctx.lineTo(e2[0], e2[1]);
           }
@@ -97,6 +104,9 @@
   function meiaTinta(tt) {
     ctx.fillStyle = 'rgba(18,18,18,.32)';
     var raioMax = PASSO * 0.46;
+    moverBolhas(tt);
+    // todas as bolinhas num caminho só e um fill só (antes era um fill por bolinha)
+    ctx.beginPath();
     for (var y = PASSO / 2; y < H; y += PASSO) {
       for (var x = PASSO / 2; x < W; x += PASSO) {
         var m = mancha(x, y, tt);
@@ -104,11 +114,11 @@
         // quatro tamanhos só, como meia-tinta impressa
         var nivel = Math.min(4, Math.ceil(m * 5));
         var r = raioMax * nivel / 4;
-        ctx.beginPath();
+        ctx.moveTo(x + r, y);
         ctx.arc(x, y, r, 0, 6.2832);
-        ctx.fill();
       }
     }
+    ctx.fill();
   }
 
   function desenhar() {
@@ -123,7 +133,13 @@
     ultimo = agora;
     t += dt;
     mouse.forca += (mouse.alvo - mouse.forca) * 0.08;
-    if (agora - antes > 40) { antes = agora; desenhar(); }
+    // ~24 quadros por segundo; se cada desenho estiver caro (máquina lenta), cai para ~12
+    if (agora - antes > (custo > 8 ? 80 : 40)) {
+      antes = agora;
+      var c0 = performance.now();
+      desenhar();
+      custo = custo * 0.8 + (performance.now() - c0) * 0.2;
+    }
     requestAnimationFrame(quadro);
   }
 

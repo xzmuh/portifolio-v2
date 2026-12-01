@@ -166,10 +166,21 @@
         el.style.opacity = e;
         el.style.transform = 'translate3d(0,' + ((1 - e) * 120) + 'px,0) scale(' + (0.94 + 0.06 * e) + ')';
       });
-      if (faltam) requestAnimationFrame(pinta);
+      // só segue medindo enquanto a seção está perto da tela (antes media os 10 cards a cada quadro,
+      // mesmo no topo da página, e isso forçava o navegador a recalcular a página toda hora)
+      if (faltam && perto) requestAnimationFrame(pinta); else rodandoCards = false;
     };
+    var perto = true, rodandoCards = false;
+    var ligaCards = function () { if (!rodandoCards) { rodandoCards = true; requestAnimationFrame(pinta); } };
     cards.forEach(function (el) { el.style.opacity = 0; el.style.transform = 'translate3d(0,120px,0) scale(.94)'; });
-    requestAnimationFrame(pinta);
+    var secaoCards = document.getElementById('works');
+    if (secaoCards && 'IntersectionObserver' in window) {
+      perto = false;
+      new IntersectionObserver(function (ent) {
+        perto = ent[0].isIntersecting;
+        if (perto) ligaCards();
+      }, { rootMargin: '0px 0px 25% 0px' }).observe(secaoCards);
+    } else ligaCards();
   }
 
   // nada de arrastar imagem ou link para fora da página (o Firefox ignora o -webkit-user-drag)
