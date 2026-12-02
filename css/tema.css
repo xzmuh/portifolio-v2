@@ -4603,3 +4603,4 @@ body::-webkit-scrollbar {
   .maison_manual { overflow: visible; }
   .maison_manual img { width: 100%; max-width: 100%; }
 }
+.maison .maison_tour { clip-path: none; border-radius: 10px; overflow: hidden; }
