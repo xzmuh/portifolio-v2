@@ -4593,3 +4593,13 @@ body::-webkit-scrollbar {
 .maison_manual figcaption span { color: rgba(244, 240, 232, .55); font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; }
 @media (max-width: 860px) { .maison_manual img { width: 160%; max-width: none; } .maison_manual { overflow-x: auto; } }
 @media (max-width: 860px) { .maison_manual figcaption { flex-direction: column; gap: .3rem; } .maison_manual figcaption span { font-size: .78rem; } }
+/* Maison: tour e manual lado a lado */
+.maison_lado { display: grid; grid-template-columns: 1.45fr 1fr; gap: clamp(1.5rem, 3vw, 3.5rem); align-items: center; }
+.maison_lado .maison_tour { margin: 0; }
+.maison_lado .maison_manual { margin: 0; }
+.maison_lado .maison_manual img { border-radius: 0; }
+@media (max-width: 860px) {
+  .maison_lado { grid-template-columns: 1fr; }
+  .maison_manual { overflow: visible; }
+  .maison_manual img { width: 100%; max-width: 100%; }
+}
