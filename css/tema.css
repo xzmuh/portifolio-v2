@@ -4583,3 +4583,13 @@ body::-webkit-scrollbar {
 .maison .secao_rotulo b:before { background: #c5a878; }
 .maison .beauty_caps b { background-image: linear-gradient(#c5a878, #c5a878); }
 .maison .beauty_caps .ativo b { color: #232b1c; }
+.maison_tour { margin-top: 0; }
+.maison_tour video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.maison_manual { margin: clamp(1.4rem, 2.6vw, 2.6rem) 0 0; }
+.maison_manual img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.maison_manual figcaption { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;
+  padding-top: .9rem; border-top: 1px solid rgba(244, 240, 232, .18); }
+.maison_manual figcaption b { color: #f4f0e8; font-weight: 600; letter-spacing: .02em; }
+.maison_manual figcaption span { color: rgba(244, 240, 232, .55); font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; }
+@media (max-width: 860px) { .maison_manual img { width: 160%; max-width: none; } .maison_manual { overflow-x: auto; } }
+@media (max-width: 860px) { .maison_manual figcaption { flex-direction: column; gap: .3rem; } .maison_manual figcaption span { font-size: .78rem; } }
