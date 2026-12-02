@@ -992,3 +992,44 @@ body:not(.js) .abertura {
   -webkit-mask: url("../img/tema/letreiro-edgerunners.png") no-repeat 0 50% / contain;
   mask: url("../img/tema/letreiro-edgerunners.png") no-repeat 0 50% / contain;
 }
+
+/* ---------- 02/12: páginas mais compactas e com mais imagem ---------- */
+.titulo { font-size: clamp(3rem, 6.4vw, 7.2rem); }
+.capa { padding-bottom: clamp(2rem, 4vw, 4rem); }
+.proposito { padding: clamp(2.5rem, 4.5vw, 4.5rem) 0; }
+.proposito_texto { font-size: clamp(1.15rem, 1.6vw, 1.7rem); }
+.parte { padding: clamp(3rem, 6vw, 6rem) 0; }
+.parte_cab { margin-bottom: clamp(1.5rem, 3vw, 2.8rem); }
+.parte h2 { font-size: clamp(2rem, 3.6vw, 4rem); }
+.parte_num b { font-size: clamp(2rem, 3vw, 3.2rem); }
+.frase { font-size: clamp(1.3rem, 2vw, 2rem); }
+.parte_texto p { font-size: clamp(1rem, 1.1vw, 1.15rem); }
+.licoes i { font-size: clamp(2rem, 3vw, 3rem); }
+.licoes h3 { font-size: clamp(1.1rem, 1.5vw, 1.5rem); }
+.licoes li { padding: clamp(1.2rem, 2vw, 2rem); }
+.fim { padding-top: clamp(3.5rem, 7vw, 7rem); }
+.fim_frase { font-size: clamp(2.4rem, 5.5vw, 6rem); }
+
+/* texto e imagem lado a lado */
+.parte_lado { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(1.5rem, 4vw, 4.5rem); align-items: center; }
+.parte_lado .parte_texto > div { display: block; }
+.parte_lado .parte_texto > div p + p { margin-top: .8rem; }
+.parte_foto { margin: 0; }
+.parte_foto img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 1.4rem 3rem -1.6rem rgba(0, 0, 0, .45); }
+.parte_foto--larga { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+
+/* um dia na clínica: cada momento com a tela real, alternando os lados */
+.dia { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: clamp(1.8rem, 4vw, 3.5rem); }
+.dia li { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(1.2rem, 3.5vw, 4rem); align-items: center; }
+.dia li:nth-child(even) figure { order: 2; }
+.dia figure { margin: 0; }
+.dia img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 1.4rem 3rem -1.6rem rgba(0, 0, 0, .6); }
+.dia h3 { margin: .35rem 0 .6rem; font-size: clamp(1.3rem, 2vw, 2rem); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; text-transform: uppercase; }
+.dia p { margin: 0; max-width: 30rem; font-size: clamp(1rem, 1.1vw, 1.15rem); line-height: 1.55; opacity: .75; }
+.dia .tempo_quando { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--laranja, #ff6a2b); }
+
+@media (max-width: 860px) {
+  .parte_lado, .dia li { grid-template-columns: 1fr; }
+  .dia li:nth-child(even) figure { order: 0; }
+}
+.parte_foto--larga { max-width: 64rem; margin-left: auto; margin-right: auto; }

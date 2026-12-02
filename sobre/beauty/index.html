@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Pinyon+Script&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
-<link href="../sobre.css?v=2" rel="stylesheet" />
+<link href="../sobre.css?v=3" rel="stylesheet" />
 </head>
 <body data-tema="beauty">
 <script>document.body.classList.add('js')</script>
@@ -52,20 +52,18 @@
         <p class="parte_num"><b>01</b>O desafio</p>
         <h2>Simples de <em class="hl">verdade</em></h2>
       </div>
-      <div class="parte_texto"><p class="frase surge">Sistema de clínica costuma ser um formulário gigante. A Beauty tinha que ser o contrário.</p>
+      <div class="parte_lado"><div class="parte_texto"><p class="frase surge">Sistema de clínica costuma ser um formulário gigante. A Beauty tinha que ser o contrário.</p>
         <div class="surge"><p>Cada tela mostra um resumo e o próximo passo com um botão claro, como "Reagendar" ou "Enviar cobrança", no lugar de um formulário genérico. Telas irmãs seguem o mesmo padrão visual, então quem aprendeu uma aprende todas.</p><p>Para ninguém ficar perdido, o próprio sistema tem aulas em vídeo de cada tarefa.</p></div>
-      </div>
+      </div><figure class="parte_foto surge"><img src="../../images/sobre/beauty/protocolos.webp" alt="" loading="lazy" /></figure></div>
     </div>
   </section>
 
   <section class="parte escuro">
     <div class="grade" aria-hidden="true"></div>
-    <div class="container tempo">
-      <div class="tempo_lado"><div class="surge">
-        <p class="parte_num"><b>02</b>Um dia na clínica</p>
-        <h2>Da agenda ao <em class="hl">resultado</em></h2>
-      </div></div>
-      <ol class="tempo_lista"><li><span class="tempo_quando">Manhã</span><h3>O que precisa de atenção</h3><p>O "Meu Dia" lista quem confirmar para amanhã e quem está com pagamento pendente, com o botão de cada ação.</p></li><li><span class="tempo_quando">Agenda</span><h3>O horário livre aparece sozinho</h3><p>Os buracos do dia viram um atalho para agendar, sem procurar na grade.</p></li><li><span class="tempo_quando">Paciente nova</span><h3>Escreve do seu jeito</h3><p>Nome, nascimento, telefone e queixa num texto corrido: a IA separa os campos e a profissional só confere.</p></li><li><span class="tempo_quando">Atendimento</span><h3>A IA sugere o protocolo</h3><p>Pela queixa, os protocolos da biblioteca da clínica aparecem em ordem de aderência, com sessões, intervalo e duração.</p></li><li><span class="tempo_quando">Resultado</span><h3>Antes e depois lado a lado</h3><p>As fotos de cada sessão ficam no paciente, com régua para comparar a evolução.</p></li><li><span class="tempo_quando">Fim do mês</span><h3>Sem planilha</h3><p>Faturamento recebido, a receber e atrasado num painel só.</p></li></ol>
+    <div class="container">
+      <div class="parte_cab surge"><p class="parte_num"><b>02</b>Um dia na clínica</p>
+        <h2>Da agenda ao <em class="hl">resultado</em></h2></div>
+      <ol class="dia"><li class="surge"><figure><img src="../../images/sobre/beauty/meu-dia.webp" alt="O que precisa da sua atenção" loading="lazy" /></figure><div><span class="tempo_quando">Manhã</span><h3>O que precisa de atenção</h3><p>O "Meu Dia" lista quem confirmar para amanhã e quem está com pagamento pendente, com o botão de cada ação.</p></div></li><li class="surge"><figure><img src="../../images/sobre/beauty/agenda.webp" alt="Agenda do dia com o horário livre" loading="lazy" /></figure><div><span class="tempo_quando">Agenda</span><h3>O horário livre aparece sozinho</h3><p>Os buracos do dia viram um atalho para agendar, sem procurar na grade.</p></div></li><li class="surge"><figure><img src="../../images/sobre/beauty/cadastro.webp" alt="Cadastro de paciente a partir de texto livre" loading="lazy" /></figure><div><span class="tempo_quando">Paciente nova</span><h3>Escreve do seu jeito</h3><p>Nome, nascimento, telefone e queixa num texto corrido: a IA separa os campos e a profissional só confere.</p></div></li><li class="surge"><figure><img src="../../images/sobre/beauty/protocolo.webp" alt="A IA sugere o protocolo pela queixa" loading="lazy" /></figure><div><span class="tempo_quando">Atendimento</span><h3>A IA sugere o protocolo</h3><p>Pela queixa, os protocolos da biblioteca da clínica aparecem em ordem de aderência, com sessões, intervalo e duração.</p></div></li><li class="surge"><figure><img src="../../images/sobre/beauty/antes-depois.webp" alt="Antes e depois lado a lado" loading="lazy" /></figure><div><span class="tempo_quando">Resultado</span><h3>Antes e depois lado a lado</h3><p>As fotos de cada sessão ficam no paciente, com régua para comparar a evolução.</p></div></li><li class="surge"><figure><img src="../../images/sobre/beauty/financeiro.webp" alt="Painel do mês" loading="lazy" /></figure><div><span class="tempo_quando">Fim do mês</span><h3>Sem planilha</h3><p>Faturamento recebido, a receber e atrasado num painel só.</p></div></li></ol>
     </div>
   </section>
 
@@ -76,6 +74,7 @@
         <p class="parte_num"><b>03</b>Evolução técnica</p>
         <h2>O que tem por <em class="hl">dentro</em></h2>
       </div>
+      <figure class="parte_foto parte_foto--larga surge"><img src="../../images/sobre/beauty/celular.webp" alt="" loading="lazy" /></figure>
       <ol class="licoes"><li class="surge"><i>01</i><h3>Web e app com a mesma cara</h3><p>React + Vite no navegador e React Native com Expo no celular, com os mesmos tokens de tema gerados de uma fonte só e checagem de que as rotas existem nos dois.</p></li><li class="surge"><i>02</i><h3>API em NestJS</h3><p>Back-end com CQRS e JWT, banco Postgres na nuvem (Neon) e migrations aplicadas na hora de subir.</p></li><li class="surge"><i>03</i><h3>IA onde poupa digitação</h3><p>Cadastro montado a partir de texto livre e sugestão de protocolo pela queixa, sempre com a profissional confirmando.</p></li><li class="surge"><i>04</i><h3>Demonstração que não envelhece</h3><p>Uma clínica de exemplo é gerada com datas relativas a hoje, para a agenda de qualquer apresentação parecer de verdade.</p></li><li class="surge"><i>05</i><h3>Aulas em vídeo</h3><p>Tutoriais gravados direto do sistema, com cursor e narração, para cada tarefa do dia a dia.</p></li><li class="surge"><i>06</i><h3>Pitch feito em código</h3><p>O vídeo de apresentação foi montado em HTML e renderizado quadro a quadro, com as telas reais reconstruídas.</p></li></ol>
     </div>
   </section>

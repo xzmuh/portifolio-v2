@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Pinyon+Script&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
-<link href="../sobre.css?v=2" rel="stylesheet" />
+<link href="../sobre.css?v=3" rel="stylesheet" />
 </head>
 <body data-tema="beauty">
 <script>document.body.classList.add('js')</script>
@@ -52,20 +52,18 @@
         <p class="parte_num"><b>01</b>The challenge</p>
         <h2><em class="hl">Truly</em> simple</h2>
       </div>
-      <div class="parte_texto"><p class="frase surge">Clinic software is usually one giant form. Beauty had to be the opposite.</p>
+      <div class="parte_lado"><div class="parte_texto"><p class="frase surge">Clinic software is usually one giant form. Beauty had to be the opposite.</p>
         <div class="surge"><p>Every screen shows a summary and the next step with a clear button, like "Reschedule" or "Send invoice", instead of a generic form. Related screens share the same layout, so once you learn one, you know them all.</p><p>So no one gets lost, the system itself has video lessons for every task.</p></div>
-      </div>
+      </div><figure class="parte_foto surge"><img src="../../images/sobre/beauty/protocolos.webp" alt="" loading="lazy" /></figure></div>
     </div>
   </section>
 
   <section class="parte escuro">
     <div class="grade" aria-hidden="true"></div>
-    <div class="container tempo">
-      <div class="tempo_lado"><div class="surge">
-        <p class="parte_num"><b>02</b>A day at the clinic</p>
-        <h2>From booking to <em class="hl">results</em></h2>
-      </div></div>
-      <ol class="tempo_lista"><li><span class="tempo_quando">Morning</span><h3>What needs attention</h3><p>"My Day" lists who to confirm for tomorrow and who has a pending payment, with a button for each action.</p></li><li><span class="tempo_quando">Schedule</span><h3>Open slots show up on their own</h3><p>Gaps in the day become a shortcut to book, no hunting through the calendar.</p></li><li><span class="tempo_quando">New patient</span><h3>Write it your way</h3><p>Name, date of birth, phone and main complaint in one block of text: the AI splits it into fields and the practitioner just double-checks.</p></li><li><span class="tempo_quando">Appointment</span><h3>AI suggests the protocol</h3><p>Based on the complaint, protocols from the clinic's library appear ranked by fit, with sessions, intervals and duration.</p></li><li><span class="tempo_quando">Results</span><h3>Before and after, side by side</h3><p>Photos from every session are stored in the patient's record, with a slider to compare progress.</p></li><li><span class="tempo_quando">End of the month</span><h3>No spreadsheets</h3><p>Revenue received, pending and overdue, all on one dashboard.</p></li></ol>
+    <div class="container">
+      <div class="parte_cab surge"><p class="parte_num"><b>02</b>A day at the clinic</p>
+        <h2>From booking to <em class="hl">results</em></h2></div>
+      <ol class="dia"><li class="surge"><figure><img src="../../images/sobre/beauty/meu-dia.webp" alt="What needs your attention" loading="lazy" /></figure><div><span class="tempo_quando">Morning</span><h3>What needs attention</h3><p>"My Day" lists who to confirm for tomorrow and who has a pending payment, with a button for each action.</p></div></li><li class="surge"><figure><img src="../../images/sobre/beauty/agenda.webp" alt="Day schedule with the free slot" loading="lazy" /></figure><div><span class="tempo_quando">Schedule</span><h3>Open slots show up on their own</h3><p>Gaps in the day become a shortcut to book, no hunting through the calendar.</p></div></li><li class="surge"><figure><img src="../../images/sobre/beauty/cadastro.webp" alt="Patient sign-up from free text" loading="lazy" /></figure><div><span class="tempo_quando">New patient</span><h3>Write it your way</h3><p>Name, date of birth, phone and main complaint in one block of text: the AI splits it into fields and the practitioner just double-checks.</p></div></li><li class="surge"><figure><img src="../../images/sobre/beauty/protocolo.webp" alt="AI suggests the protocol" loading="lazy" /></figure><div><span class="tempo_quando">Appointment</span><h3>AI suggests the protocol</h3><p>Based on the complaint, protocols from the clinic's library appear ranked by fit, with sessions, intervals and duration.</p></div></li><li class="surge"><figure><img src="../../images/sobre/beauty/antes-depois.webp" alt="Before and after side by side" loading="lazy" /></figure><div><span class="tempo_quando">Results</span><h3>Before and after, side by side</h3><p>Photos from every session are stored in the patient's record, with a slider to compare progress.</p></div></li><li class="surge"><figure><img src="../../images/sobre/beauty/financeiro.webp" alt="Monthly dashboard" loading="lazy" /></figure><div><span class="tempo_quando">End of the month</span><h3>No spreadsheets</h3><p>Revenue received, pending and overdue, all on one dashboard.</p></div></li></ol>
     </div>
   </section>
 
@@ -76,6 +74,7 @@
         <p class="parte_num"><b>03</b>Technical evolution</p>
         <h2>What's <em class="hl">inside</em></h2>
       </div>
+      <figure class="parte_foto parte_foto--larga surge"><img src="../../images/sobre/beauty/celular.webp" alt="" loading="lazy" /></figure>
       <ol class="licoes"><li class="surge"><i>01</i><h3>Web and app with the same look</h3><p>React + Vite in the browser and React Native with Expo on mobile, sharing theme tokens generated from a single source and checks that every route exists on both.</p></li><li class="surge"><i>02</i><h3>NestJS API</h3><p>Back end with CQRS and JWT, a cloud Postgres database (Neon) and migrations applied on deploy.</p></li><li class="surge"><i>03</i><h3>AI where it saves typing</h3><p>Patient records built from free text and protocol suggestions based on the complaint, always confirmed by the practitioner.</p></li><li class="surge"><i>04</i><h3>A demo that never gets stale</h3><p>A sample clinic is generated with dates relative to today, so the schedule looks real in any presentation.</p></li><li class="surge"><i>05</i><h3>Video lessons</h3><p>Tutorials recorded straight from the system, with cursor and narration, for every everyday task.</p></li><li class="surge"><i>06</i><h3>A pitch built in code</h3><p>The pitch video was built in HTML and rendered frame by frame, with the real screens rebuilt.</p></li></ol>
     </div>
   </section>
