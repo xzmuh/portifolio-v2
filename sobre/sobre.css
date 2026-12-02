@@ -1033,3 +1033,20 @@ body:not(.js) .abertura {
   .dia li:nth-child(even) figure { order: 0; }
 }
 .parte_foto--larga { max-width: 64rem; margin-left: auto; margin-right: auto; }
+
+/* galeria de telas reais */
+.galeria { position: relative; padding: clamp(2.5rem, 5vw, 5rem) 0 0; }
+.galeria .container { position: relative; z-index: 1; }
+.galeria .parte_num { margin-bottom: 1.2rem; }
+.galeria_grade { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(.8rem, 1.6vw, 1.6rem); }
+.galeria--1 .galeria_grade { grid-template-columns: minmax(0, 34rem); }
+.galeria--3 .galeria_grade { grid-template-columns: 1.35fr 1fr; }
+.galeria--3 .galeria_grade figure:first-child { grid-row: span 2; }
+.galeria--3 .galeria_grade figure:first-child img { height: 100%; }
+.galeria figure { margin: 0; position: relative; overflow: hidden; border-radius: 10px; background: #111; }
+.galeria img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 9; }
+.galeria--1 img { aspect-ratio: auto; }
+.galeria figcaption { position: absolute; left: .8rem; bottom: .8rem; padding: .35rem .65rem; border-radius: 4px; background: rgba(17, 17, 17, .82);
+  color: #f2f2f2; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+@media (max-width: 700px) { .galeria_grade, .galeria--3 .galeria_grade { grid-template-columns: 1fr; } .galeria--3 .galeria_grade figure:first-child { grid-row: auto; } }
+@media (min-width: 861px) { .dia li:nth-child(even) { grid-template-columns: 1fr 1.25fr; } }
